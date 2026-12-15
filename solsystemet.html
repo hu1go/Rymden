@@ -6,14 +6,111 @@
 <title>Solsystemet | Rymden</title>
 <link rel="icon" href="favicon%20(2).ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
+<style>
+.solar-intro { max-width: 850px; margin: 0 auto 28px; text-align: center; }
+.solar-scroll { overflow-x: auto; padding: 28px 18px 22px; margin: 28px 0; border: 1px solid rgba(255,255,255,.13); border-radius: 18px; background: rgba(5,12,30,.55); }
+.solar-track { min-width: 1120px; position: relative; display: grid; grid-template-columns: 150px repeat(8, 1fr); align-items: start; gap: 12px; }
+.solar-track::before { content: ""; position: absolute; left: 70px; right: 35px; top: 76px; height: 2px; background: linear-gradient(90deg, #f8b84e, rgba(160,190,255,.65)); z-index: 0; }
+.celestial { position: relative; z-index: 1; text-align: center; min-width: 0; }
+.celestial-link { color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.celestial-link:hover .planet, .celestial-link:focus-visible .planet { transform: scale(1.13); }
+.planet-wrap { height: 112px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+.planet { width: var(--size); height: var(--size); max-width: 82px; max-height: 82px; min-width: 13px; min-height: 13px; border-radius: 50%; object-fit: cover; box-shadow: inset -9px -5px 15px rgba(0,0,0,.55), 0 0 18px rgba(120,160,255,.15); transition: transform .25s ease; }
+.sun-planet { width: 92px; height: 92px; max-width: 92px; max-height: 92px; box-shadow: 0 0 35px rgba(255,174,55,.55); }
+.venus-planet { background: radial-gradient(circle at 32% 28%, #ffe6ae, #d89a50 58%, #75452f); }
+.saturn-wrap::after { content: ""; position: absolute; width: 100px; height: 31px; border: 5px solid rgba(220,190,135,.85); border-left-color: rgba(220,190,135,.45); border-right-color: rgba(220,190,135,.45); border-radius: 50%; transform: rotate(-18deg); pointer-events: none; }
+.celestial-name { font-weight: 700; min-height: 24px; }
+.distance { color: #b9c9e8; font-size: .84rem; line-height: 1.4; max-width: 118px; }
+.distance::before { content: ""; display: block; width: 1px; height: 18px; background: rgba(180,205,255,.65); margin: 0 auto 7px; }
+.diagram-note { color: #c3cce0; font-size: .9rem; text-align: center; margin: 12px auto 0; max-width: 850px; }
+.distance-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 12px; margin: 24px 0 34px; }
+.distance-item { padding: 14px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(255,255,255,.045); }
+.distance-item strong { display: block; margin-bottom: 5px; }
+.distance-item span { color: #c3cce0; font-size: .92rem; }
+@media (prefers-reduced-motion: reduce) { .planet { transition: none; } }
+</style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html">✦ RYMDEN</a><a class="back-link" href="index.html">← Till startsidan</a></header>
 <main>
-<section class="page-hero"><p class="eyebrow">Vårt kosmiska grannskap</p><h1>Solsystemet</h1><p class="subtitle">Solen och allt som hålls kvar av dess gravitation – från planeter och månar till kometer och asteroider.</p></section>
-<section class="visual-panel"><img class="solar-image" src="solar-system.jpg" alt="Illustration av solsystemet"></section>
+<section class="page-hero">
+<p class="eyebrow">Vårt kosmiska grannskap</p>
+<h1>Solsystemet</h1>
+<p class="subtitle">Solen och allt som hålls kvar av dess gravitation – från planeter och månar till kometer och asteroider.</p>
+</section>
+
+<section class="solar-intro">
+<h2>Planeterna i ordning</h2>
+<p>Här ser du Solen och de åtta planeterna i rätt ordning. Håll muspekaren över en planet för att se den tydligare.</p>
+</section>
+
+<section class="solar-scroll" aria-label="Illustration av Solen och planeterna i ordning">
+<div class="solar-track">
+<div class="celestial">
+<div class="planet-wrap"><img class="planet sun-planet" src="sun-texture.jpg" alt="Solen"></div>
+<div class="celestial-name">Solen</div>
+<div class="distance">Systemets stjärna</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:18px" src="mercury-texture.jpg" alt="Merkurius"></div>
+<div class="celestial-name">Merkurius</div><div class="distance">57,9 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><div class="planet venus-planet" style="--size:25px" role="img" aria-label="Venus"></div></div>
+<div class="celestial-name">Venus</div><div class="distance">108,2 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:27px" src="earth-texture.jpg" alt="Jorden"></div>
+<div class="celestial-name">Jorden</div><div class="distance">149,6 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:22px" src="mars-texture.jpg" alt="Mars"></div>
+<div class="celestial-name">Mars</div><div class="distance">227,9 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:66px" src="jupiter-texture.jpg" alt="Jupiter"></div>
+<div class="celestial-name">Jupiter</div><div class="distance">778,6 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap saturn-wrap"><img class="planet" style="--size:56px" src="saturn-texture.jpg" alt="Saturnus"></div>
+<div class="celestial-name">Saturnus</div><div class="distance">1 433,5 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:43px" src="uranus-texture.jpg" alt="Uranus"></div>
+<div class="celestial-name">Uranus</div><div class="distance">2 872,5 miljoner km från solen</div>
+</div>
+<div class="celestial">
+<div class="planet-wrap"><img class="planet" style="--size:42px" src="neptune-texture.jpg" alt="Neptunus"></div>
+<div class="celestial-name">Neptunus</div><div class="distance">4 495,1 miljoner km från solen</div>
+</div>
+</div>
+<p class="diagram-note">Avstånden visar planeternas ungefärliga medelavstånd från solen. Illustrationen är inte skalenlig – i verkligheten är avstånden mycket större och planeterna mycket mindre i jämförelse.</p>
+</section>
+
 <div class="fact-strip"><div class="fact"><strong>Stjärna:</strong> solen</div><div class="fact"><strong>Planeter:</strong> åtta</div><div class="fact"><strong>Ålder:</strong> cirka 4,6 miljarder år</div></div>
-<section class="content-grid"><article class="info-card"><h2>Solen i mitten</h2><p>Solen är centrum i solsystemet. Dess gravitation håller planeterna och många andra objekt i banor runt den.</p></article><article class="info-card"><h2>Åtta planeter</h2><p>Planeterna i ordning från solen är Merkurius, Venus, jorden, Mars, Jupiter, Saturnus, Uranus och Neptunus. De fyra innersta är stenplaneter och de fyra yttersta är stora gas- eller isjättar.</p></article><article class="info-card"><h2>Andra objekt</h2><p>Solsystemet innehåller också dvärgplaneter, naturliga satelliter, asteroider, kometer, meteoroider, stoft och gas.</p></article><article class="info-card"><h2>Hur bildades det?</h2><p>Solsystemet bildades för ungefär 4,6 miljarder år sedan ur ett stort moln av gas och stoft. Materialet drogs samman av gravitationen och bildade solen och planeterna.</p></article></section>
+
+<section>
+<h2>Avstånd från solen</h2>
+<p>Avstånden nedan är ungefärliga medelavstånd. De anges i miljoner kilometer.</p>
+<div class="distance-list">
+<div class="distance-item"><strong>Merkurius</strong><span>57,9 miljoner km</span></div>
+<div class="distance-item"><strong>Venus</strong><span>108,2 miljoner km</span></div>
+<div class="distance-item"><strong>Jorden</strong><span>149,6 miljoner km</span></div>
+<div class="distance-item"><strong>Mars</strong><span>227,9 miljoner km</span></div>
+<div class="distance-item"><strong>Jupiter</strong><span>778,6 miljoner km</span></div>
+<div class="distance-item"><strong>Saturnus</strong><span>1 433,5 miljoner km</span></div>
+<div class="distance-item"><strong>Uranus</strong><span>2 872,5 miljoner km</span></div>
+<div class="distance-item"><strong>Neptunus</strong><span>4 495,1 miljoner km</span></div>
+</div>
+</section>
+
+<section class="content-grid">
+<article class="info-card"><h2>Solen i mitten</h2><p>Solen är centrum i solsystemet. Dess gravitation håller planeterna och många andra objekt i banor runt den.</p></article>
+<article class="info-card"><h2>Åtta planeter</h2><p>Planeterna i ordning från solen är Merkurius, Venus, jorden, Mars, Jupiter, Saturnus, Uranus och Neptunus. De fyra innersta är stenplaneter och de fyra yttersta är stora gas- eller isjättar.</p></article>
+<article class="info-card"><h2>Andra objekt</h2><p>Solsystemet innehåller också dvärgplaneter, naturliga satelliter, asteroider, kometer, meteoroider, stoft och gas.</p></article>
+<article class="info-card"><h2>Hur bildades det?</h2><p>Solsystemet bildades för ungefär 4,6 miljarder år sedan ur ett stort moln av gas och stoft. Materialet drogs samman av gravitationen och bildade solen och planeterna.</p></article>
+</section>
 </main>
 <footer>En resa genom rymden · Utforska fler himlakroppar på startsidan</footer>
-</body></html>
+</body>
+</html>
