@@ -1,0 +1,66 @@
+:root{--bg:#050713;--panel:rgba(12,18,40,.78);--line:rgba(130,190,255,.22);--text:#f4f7ff;--muted:#b8c5df;--cyan:#75dcff;--purple:#a98cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#050713;min-height:100vh;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(3,6,18,.48),rgba(3,6,18,.88)),url("space-background.jpg") center/cover no-repeat;z-index:-2}
+body:after{content:"";position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(rgba(180,210,255,.7) 1px,transparent 1px);background-size:95px 95px,155px 155px;background-position:10px 20px,55px 80px;opacity:.3;pointer-events:none;z-index:-1}
+a{color:inherit}
+.site-header{width:min(1120px,92%);margin:0 auto;padding:26px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{text-decoration:none;font-size:1.05rem;font-weight:800;letter-spacing:2px;color:#fff}
+.nav-link,.back-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 16px;border:1px solid rgba(117,220,255,.55);border-radius:999px;color:var(--cyan);background:rgba(5,12,30,.55);transition:.2s}
+.nav-link:hover,.back-link:hover{background:var(--cyan);color:#06101e;transform:translateY(-2px)}
+main{width:min(1120px,92%);margin:0 auto}
+.hero{text-align:center;padding:45px 0 28px}
+.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:4px;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.08;letter-spacing:-1.5px;margin:12px 0;background:linear-gradient(100deg,#fff,#a9dfff 48%,#c2a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:720px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+.section-title{text-align:center;font-size:1.8rem;margin:32px 0 18px}
+.object-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0 38px}
+.object-card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:22px 14px 18px;border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(10px);min-height:205px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.object-card:hover{transform:translateY(-6px);border-color:rgba(117,220,255,.75);box-shadow:0 12px 35px rgba(0,0,0,.3)}
+.object-card strong{font-size:1.12rem;margin-top:12px}
+.object-card span{font-size:.88rem;color:var(--muted);margin-top:4px}
+.mini-planet{width:94px;height:94px;border-radius:50%;position:relative;display:block;box-shadow:inset -17px -8px 22px rgba(0,0,0,.7),0 0 25px rgba(120,180,255,.18);background-size:cover;background-position:center}
+.mini-planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.48))}
+.earth{background-image:url("earth-texture.jpg")}
+.jupiter{background-image:url("jupiter-texture.jpg")}
+.moon{background-image:url("moon-texture.jpg")}
+.saturn{background-image:url("saturn-texture.jpg")}
+.sun{background-image:url("sun-texture.jpg");box-shadow:0 0 28px #ff9a37,inset -13px -7px 20px rgba(100,20,0,.4)}
+.blackhole{background-image:url("blackhole.jpg");box-shadow:0 0 26px rgba(180,130,255,.65)}
+.saturn-wrap{position:relative;display:grid;place-items:center;width:120px;height:96px}
+.saturn-wrap .mini-planet{width:75px;height:75px}
+.saturn-wrap img{position:absolute;width:125px;height:90px;object-fit:contain;z-index:2;pointer-events:none}
+.solar-feature{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:28px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--panel);margin:30px 0 55px;text-decoration:none;transition:.2s}
+.solar-feature:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.solar-feature img{width:100%;max-height:230px;object-fit:contain;border-radius:12px}
+.solar-feature h2{font-size:1.8rem;margin-bottom:8px}
+.solar-feature p{color:var(--muted)}
+.page-hero{text-align:center;padding:28px 0 22px}
+.visual-panel{min-height:290px;display:grid;place-items:center;margin:10px 0 28px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at center,rgba(38,65,112,.42),rgba(5,9,24,.75));overflow:hidden}
+.big-planet{width:clamp(180px,30vw,260px);height:clamp(180px,30vw,260px);border-radius:50%;position:relative;background-size:cover;background-position:center;box-shadow:inset -35px -15px 40px rgba(0,0,0,.75),0 0 45px rgba(100,170,255,.25);animation:slowturn 45s linear infinite}
+.big-planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,rgba(255,255,255,.23),transparent 38%,rgba(0,0,0,.52))}
+.big-planet.earth,.big-planet.jupiter,.big-planet.moon,.big-planet.saturn,.big-planet.sun{background-size:200% 100%;animation:textureturn 35s linear infinite,slowturn 35s linear infinite}
+.big-planet.earth{background-image:url("earth-texture.jpg")}
+.big-planet.jupiter{background-image:url("jupiter-texture.jpg")}
+.big-planet.moon{background-image:url("moon-texture.jpg")}
+.big-planet.saturn{background-image:url("saturn-texture.jpg")}
+.big-planet.sun{background-image:url("sun-texture.jpg");box-shadow:0 0 60px rgba(255,150,45,.75),inset -22px -10px 30px rgba(110,25,0,.45)}
+.big-planet.blackhole{background-image:url("blackhole.jpg");box-shadow:0 0 60px rgba(178,125,255,.65)}
+.saturn-large{position:relative;width:330px;height:260px;display:grid;place-items:center}
+.saturn-large .big-planet{width:190px;height:190px}
+.saturn-large img{position:absolute;width:100%;height:100%;object-fit:contain;z-index:2}
+.solar-image{width:min(90%,760px);max-height:340px;object-fit:contain;padding:20px}
+@keyframes textureturn{from{background-position:0 50%}to{background-position:200% 50%}}
+@keyframes slowturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 45px}
+.info-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(8px)}
+.info-card h2{color:var(--cyan);font-size:1.25rem;margin-bottom:9px}
+.info-card p,.info-card li{color:var(--muted)}
+.info-card ul{padding-left:20px}
+.fact-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px}
+.fact{padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(7,15,34,.7);color:var(--muted);font-size:.92rem}
+.fact strong{color:#fff}
+footer{text-align:center;color:#8e9bb8;padding:22px 12px 32px;font-size:.85rem}
+@media(max-width:800px){.object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solar-feature{grid-template-columns:1fr;text-align:center}.solar-feature img{max-height:190px}.content-grid{grid-template-columns:1fr}}
+@media(max-width:440px){.site-header{align-items:flex-start}.brand{font-size:.9rem}.object-card{min-height:180px;padding:16px 8px}.mini-planet{width:78px;height:78px}.saturn-wrap{transform:scale(.85)}.hero{padding-top:32px}.visual-panel{min-height:240px}}
