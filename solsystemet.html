@@ -17,7 +17,6 @@
 .planet-wrap { height: 112px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
 .planet { width: var(--size); height: var(--size); max-width: 82px; max-height: 82px; min-width: 13px; min-height: 13px; border-radius: 50%; object-fit: cover; box-shadow: inset -9px -5px 15px rgba(0,0,0,.55), 0 0 18px rgba(120,160,255,.15); transition: transform .25s ease; }
 .sun-planet { width: 92px; height: 92px; max-width: 92px; max-height: 92px; box-shadow: 0 0 35px rgba(255,174,55,.55); }
-.venus-planet { background: radial-gradient(circle at 32% 28%, #ffe6ae, #d89a50 58%, #75452f); }
 .saturn-wrap::after { content: ""; position: absolute; width: 100px; height: 31px; border: 5px solid rgba(220,190,135,.85); border-left-color: rgba(220,190,135,.45); border-right-color: rgba(220,190,135,.45); border-radius: 50%; transform: rotate(-18deg); pointer-events: none; }
 .celestial-name { font-weight: 700; min-height: 24px; }
 .distance { color: #b9c9e8; font-size: .84rem; line-height: 1.4; max-width: 118px; }
@@ -56,7 +55,7 @@
 <div class="celestial-name">Merkurius</div><div class="distance">57,9 miljoner km från solen</div>
 </div>
 <div class="celestial">
-<div class="planet-wrap"><div class="planet venus-planet" style="--size:25px" role="img" aria-label="Venus"></div></div>
+<div class="planet-wrap"><img class="planet" style="--size:25px" src="venus-texture.jpg" alt="Venus"></div></div>
 <div class="celestial-name">Venus</div><div class="distance">108,2 miljoner km från solen</div>
 </div>
 <div class="celestial">
