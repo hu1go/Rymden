@@ -39,8 +39,13 @@ h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.08;letter-spacing:-1.5px;mar
 .page-hero{text-align:center;padding:28px 0 22px}
 .visual-panel{min-height:290px;display:grid;place-items:center;margin:10px 0 28px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at center,rgba(38,65,112,.42),rgba(5,9,24,.75));overflow:hidden}
 .big-planet{width:clamp(180px,30vw,260px);height:clamp(180px,30vw,260px);border-radius:50%;position:relative;background-size:cover;background-position:center;box-shadow:inset -35px -15px 40px rgba(0,0,0,.75),0 0 45px rgba(100,170,255,.25);animation:slowturn 45s linear infinite}
-.big-planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,rgba(255,255,255,.23),transparent 38%,rgba(0,0,0,.52))}
-.big-planet.earth,.big-planet.jupiter,.big-planet.moon,.big-planet.saturn,.big-planet.sun{background-size:200% 100%;animation:textureturn 35s linear infinite,slowturn 35s linear infinite}
+.big-planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.28),transparent 36%),linear-gradient(110deg,rgba(255,255,255,.12),transparent 38%,rgba(0,0,0,.62))}
+.big-planet.earth,.big-planet.jupiter,.big-planet.moon,.big-planet.saturn,.big-planet.sun,.big-planet.mercury,.big-planet.venus,.big-planet.mars,.big-planet.uranus,.big-planet.neptune{background-size:200% 100%;animation:textureturn 35s linear infinite,slowturn 35s linear infinite}
+.big-planet.mercury{background-image:url("mercury-texture.jpg")}
+.big-planet.venus{background-image:url("venus-texture.jpg")}
+.big-planet.mars{background-image:url("mars-texture.jpg")}
+.big-planet.uranus{background-image:url("uranus-texture.jpg")}
+.big-planet.neptune{background-image:url("neptune-texture.jpg")}
 .big-planet.earth{background-image:url("earth-texture.jpg")}
 .big-planet.jupiter{background-image:url("jupiter-texture.jpg")}
 .big-planet.moon{background-image:url("moon-texture.jpg")}
@@ -80,3 +85,8 @@ footer{text-align:center;color:#8e9bb8;padding:22px 12px 32px;font-size:.85rem}
 .home-saturn:after{content:"";position:absolute;inset:23% -25%;border:4px solid rgba(220,190,135,.8);border-radius:50%;transform:rotate(-18deg)}
 .home-blackhole{box-shadow:0 0 20px rgba(180,130,255,.35)}
 @media(max-width:1000px){.planet-row{justify-content:flex-start}.planet-link{flex:0 0 100px}}
+
+/* Tydliga texturer och rund 3D-känsla på alla planeter */
+.planet-orb{position:relative;overflow:visible}
+.planet-orb:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.32),transparent 34%),linear-gradient(115deg,transparent 42%,rgba(0,0,0,.58) 100%);pointer-events:none}
+.big-planet.mercury,.big-planet.venus,.big-planet.mars,.big-planet.uranus,.big-planet.neptune{background-repeat:repeat-x}
